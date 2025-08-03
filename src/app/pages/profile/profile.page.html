@@ -1,0 +1,67 @@
+<ion-content>
+
+  <div class="main_content_div">
+
+    <div class="back_image" [style.backgroundImage]="'url(assets/imgs/icon.jpg)'">
+    </div>
+    <div class="white_div">
+      <img style="margin-top: 1px;
+                  margin-left: 1px;
+                 
+                            width:100px;
+                            height:100px;" class="white_div" src="{{livreurEnCour.imageUrl}}">
+    </div>
+
+    <div class="content_div">
+      <ion-label class="usernane">{{livreurEnCour.nom}} {{livreurEnCour.prenom}}</ion-label>
+
+
+      <ion-label class="location" style="color: black;">{{livreurEnCour.email}}</ion-label>
+      <ion-label class="location" style="color: black;">{{livreurEnCour.secteur}}</ion-label>
+      <ion-label class="location" style="color: black;">{{livreurEnCour.numTelephone}}</ion-label>
+
+      <div class="flex_div">
+        <ion-button (click)="goToOrder()" size="small" expand="block" fill="clear">{{'Mes Comman' | translate}}
+        </ion-button>
+
+        <ion-button (click)="goToEditProfile()" size="small" expand="block" fill="clear">{{'Mon Profile' | translate}}
+        </ion-button>
+      </div>
+      <!--
+      <div class="segment_div">
+        <ion-label>{{'Reviews' | translate}}</ion-label>
+      </div>
+      -->
+      <div *ngIf="seg_id == 1" class="segment_detail">
+
+        <div class="review_card" *ngFor="let item of review">
+
+          <div class="user_info">
+
+            <ion-label class="rating">{{item.rate}}<ion-icon name="star"></ion-icon>
+            </ion-label>
+            <img [src]="item.uid.cover" class="user_back" alt="" onError="this.src='assets/imgs/user.jpg'">
+            <!-- <div class="user_back" [style.backgroundImage]="'url(assets/imgs/user.jpg)'"></div> -->
+            <div style="padding-left: 20px;">
+              <ion-label class="username">{{item.uid.fullname}}</ion-label>
+            </div>
+          </div>
+
+          <div>
+            <ion-label class="comment">
+              {{item.descriptions}}
+            </ion-label>
+          </div>
+
+          <div class="line_div"></div>
+
+        </div>
+      </div>
+
+      <ion-button class="logout" (click)="logout()" expand="block">
+        {{'Déconnecter' | translate}}
+      </ion-button>
+
+    </div>
+  </div>
+</ion-content>
